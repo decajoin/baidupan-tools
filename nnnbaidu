@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+# nnnbaidu — 启动类 nnn 的百度网盘上传 & 下载 TUI
+#
+# 安装：将本文件所在目录加入 PATH，或 ln -s "$(pwd)/nnnbaidu" ~/.local/bin/nnnbaidu
+# 用法：nnnbaidu [起始目录] [--remote-subpath SUB]     上传模式
+#       nnnbaidu --download [--download-dir DIR]       下载模式
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+
+# 优先使用项目虚拟环境
+if [ -f "$SCRIPT_DIR/.venv/bin/python" ]; then
+    PYTHON="$SCRIPT_DIR/.venv/bin/python"
+elif command -v python3 &>/dev/null; then
+    PYTHON=python3
+else
+    PYTHON=python
+fi
+
+exec "$PYTHON" "$SCRIPT_DIR/scripts/nnnbaidu.py" "$@"
